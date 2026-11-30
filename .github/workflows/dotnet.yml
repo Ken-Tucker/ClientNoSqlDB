@@ -60,10 +60,12 @@ jobs:
     - name: Build
       run: dotnet build --configuration Release 
     - name: Run Tests with Coverage
-      run: dotnet test ClientNoSqlDB.sln
+      run: dotnet test ClientNoSqlDB/ClientNoSqlDB.csproj --configuration Release --collect:"XPlat Code Coverage" --results-directory ./coverage  
 
     - name: Pack Nuget
       run: dotnet pack ClientNoSqlDB/ClientNoSqlDB.csproj --configuration Release 
+    - name: Pack EF Nuget
+      run: dotnet pack ClientNoSqlDB/ClientNoSqlDB.EntityFrameworkCore.csproj --configuration Release 
     - name: publish Nuget Packages to GitHub
       run: dotnet nuget push ${{ vars.UPLOAD_NUGET_PATH }} --source ${{env.package_feed}} --api-key ${{secrets.PUBLISH_NUGET_PACKAGE}} --skip-duplicate      
       if: github.event_name != 'pull_request'
