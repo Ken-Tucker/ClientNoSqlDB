@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <PackageId>ClientNoSqlDB.EntityFrameworkCore</PackageId>
     <Version>1.0.0</Version>
     <Nullable>enable</Nullable>
@@ -11,7 +11,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ClientNoSqlDB\ClientNoSqlDB.csproj" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.15" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="11.0.0" />
   </ItemGroup>
 
   <ItemGroup>
