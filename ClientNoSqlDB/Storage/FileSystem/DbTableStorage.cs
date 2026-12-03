@@ -12,13 +12,8 @@ namespace ClientNoSqlDB.FileSystem
 
         public DbTableStorage(string path, string name)
         {
-#if NETSTANDARD2_0
-            _indexName = Path.Combine(path, name + ".index");
-            _dataName = Path.Combine(path, name + ".data");
-#else
             _indexName = Path.Join(path,$"{name}.index");
             _dataName = Path.Join(path, $"{name}.data");
-#endif
         }
 
         readonly ReaderWriterLockSlim _lock = new ReaderWriterLockSlim();
