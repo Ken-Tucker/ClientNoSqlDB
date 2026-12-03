@@ -1,30 +1,32 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ClientNoSqlDB.Samples.Maui.Views.MainView"
-             Title="MainView">
+<ContentPage
+    x:Class="ClientNoSqlDB.Samples.Maui.Views.MainView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="MainView">
     <VerticalStackLayout>
-        <Label 
+        <Label
+            HorizontalOptions="Center"
             Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-        <ListView ItemsSource="{Binding People}">
-            <ListView.ItemTemplate>
+            VerticalOptions="Center" />
+        <CollectionView ItemsSource="{Binding People}">
+            <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <ViewCell>
+                    <Border Stroke="Transparent">
                         <Grid Padding="10">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <Label Grid.Column="0"
-                           Text="{Binding FirstName}"/>
-                            <Label Grid.Column="1"
-                           Text="{Binding LastName}" Padding="10,0,0,0"/>
+                            <Label Grid.Column="0" Text="{Binding FirstName}" />
+                            <Label
+                                Grid.Column="1"
+                                Padding="10,0,0,0"
+                                Text="{Binding LastName}" />
                         </Grid>
-                    </ViewCell>
+                    </Border>
                 </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
     </VerticalStackLayout>
 </ContentPage>
