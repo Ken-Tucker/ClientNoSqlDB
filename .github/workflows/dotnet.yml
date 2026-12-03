@@ -74,6 +74,11 @@ jobs:
       with:
         name: published_nuget
         path: ClientNoSqlDB/bin/Release/*.nupkg
+    - name: Upload EF Artifact
+      uses: actions/upload-artifact@v7
+      with:
+        name: published_nuget
+        path: ClientNoSqlDB.EntityFrameworkCore/bin/Release/*.nupkg
     - name: Upload Code Coverage Artifact
       uses: actions/upload-artifact@v7
       with:
