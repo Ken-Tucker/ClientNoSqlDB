@@ -72,6 +72,9 @@ jobs:
     - name: publish Nuget Packages to GitHub
       run: dotnet nuget push ${{ vars.UPLOAD_NUGET_PATH }} --source ${{env.package_feed}} --api-key ${{secrets.PUBLISH_NUGET_PACKAGE}} --skip-duplicate      
       if: github.event_name != 'pull_request'
+    - name: publish EF Nuget Packages to GitHub
+      run: dotnet nuget push ${{ vars.UPLOAD_EF_NUGET_PATH }} --source ${{env.package_feed}} --api-key ${{secrets.PUBLISH_NUGET_PACKAGE}} --skip-duplicate      
+      if: github.event_name != 'pull_request'
     - name: Upload Artifact
       uses: actions/upload-artifact@v7
       with:
